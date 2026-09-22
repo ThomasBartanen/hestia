@@ -15,6 +15,7 @@ slint = "1.10.0"
 slint-build = "1.10.0"
 tokio = {version = "1.44.2", features = ["full"]}
 sqlx = { version = "0.8.5", features = ["postgres", "runtime-tokio-native-tls"] }
+dotenvy = "0.15.7"
 
 [build-dependencies]
 slint-build = { version = "1.9.1" }

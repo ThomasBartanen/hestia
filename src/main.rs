@@ -6,6 +6,8 @@ use slint::{Model, ModelRc, VecModel};
 use sqlx::{postgres::PgRow, Executor, PgPool, Row};
 use std::{fmt::Error, sync::Arc, vec};
 use tokio::sync::{mpsc::UnboundedSender, Mutex};
+use std::env;
+use dotenvy::dotenv;
 
 mod app_settings;
 mod conversion;
@@ -19,8 +21,10 @@ slint::include_modules!();
 async fn main() {
     app_settings::initialize_data_paths().await;
 
+    dotenv().ok();
     let config = DatabaseConfig::new(
-        format!("postgres://postgres:RRC1@localhost/postgres"),
+        // This is a terrible line, fix by having a popup asking for proper settings
+        env::var("DATABASE_URL").unwrap_or("DATABASE_URL not set".to_string()),
         30,
         30,
     );
