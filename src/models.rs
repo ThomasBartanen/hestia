@@ -12,7 +12,7 @@ pub struct Property {
 pub struct Unit {
     pub id: i32,
     pub building_id: i32,
-    pub tenant_id: Option<i32>,
+    pub lease_id: Option<i32>,
     pub unit_number: String,
     pub is_occupied: bool,
 }
@@ -36,11 +36,11 @@ pub struct Transaction {
 
 pub struct Lease {
     pub id: i32,
-    pub tenant_id: i32,
+    pub tenant_ids: Vec<i32>, // List of tenants associated with the lease
     pub property_id: i32,
     pub start_date: NaiveDate,
     pub end_date: NaiveDate,
-    pub rent_amount: f32,
+    pub pay_terms: Vec<LeaseFees>, // minimum of rent, can be other fees as well
 }
 
 pub struct LeaseFees {
