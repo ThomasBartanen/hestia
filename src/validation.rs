@@ -132,8 +132,8 @@ impl Validatable for Unit {
         }
 
         // ---- Validate Occupancy ----
-        if self.is_occupied && self.tenant_id.is_none() {
-            result.add_error("Occupied units must have a valid tenant assigned".to_string());
+        if self.is_occupied && self.lease_id.is_none() {
+            result.add_error("Occupied units must have a valid lease assigned".to_string());
         }
         
         result
